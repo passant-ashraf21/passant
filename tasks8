@@ -1,0 +1,82 @@
+// Online C++ compiler to run C++ program online
+ #include <iostream>
+using namespace std;
+
+string getChoiceName(char choice)
+{
+    if(choice == 'r') return "Rock";
+    if(choice == 'p') return "Paper";
+    if(choice == 's') return "Scissors";
+    return "Invalid";
+}
+
+int checkWinner(char user, char computer)
+{
+    if(user == computer)
+        return 0;
+
+    if((user == 'r' && computer == 's') ||
+       (user == 'p' && computer == 'r') ||
+       (user == 's' && computer == 'p'))
+        return 1;
+
+    return -1;
+}
+
+int main()
+{
+    srand(time(0));
+
+    char userChoice, playAgain;
+    char options[] = {'r', 'p', 's'};
+    int userScore = 0, computerScore = 0;
+
+    do
+    {
+        char computerChoice = options[rand() % 3];
+
+        cout << "\n=== Rock Paper Scissors ===\n";
+        cout << "Enter r (Rock), p (Paper), s (Scissors): ";
+        cin >> userChoice;
+
+        if(userChoice!='r' && userChoice!='p' && userChoice!='s')
+        {
+            cout << "Invalid input!\n";
+            continue;
+        }
+
+        cout << "Your choice: " << getChoiceName(userChoice) << endl;
+        cout << "Computer choice: " << getChoiceName(computerChoice) << endl;
+
+        int result = checkWinner(userChoice, computerChoice);
+
+        if(result == 1)
+        {
+            cout << "You win!\n";
+            userScore++;
+        }
+        else if(result == 0)
+        {
+            cout << "It's a draw!\n";
+        }
+        else
+        {
+            cout << "Computer wins!\n";
+            computerScore++;
+        }
+
+        cout << "\nScore => You: " << userScore 
+             << " | Computer: " << computerScore << endl;
+
+        cout << "\nPlay again? (y/n): ";
+        cin >> playAgain;
+
+    } while(playAgain == 'y' || playAgain == 'Y');
+
+    cout << "\nFinal Score => You: " << userScore 
+         << " | Computer: " << computerScore << endl;
+
+    cout << "Thanks for playing!\n";
+
+    return 0;
+} 
